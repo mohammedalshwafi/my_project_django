@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="pt-32 pb-20 px-6 md:px-20 container mx-auto">
+    
+    <a href="/" class="inline-flex items-center text-gray-500 hover:text-royal-gold mb-8 transition font-arabic">
+        <span class="text-xl ml-2">←</span> العودة للمتجر
+    </a>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+        
+        <div class="space-y-4">
+            <div class="glass-panel p-2 rounded-lg overflow-hidden h-[500px]">
+                <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=1000" class="w-full h-full object-cover hover:scale-105 transition duration-700 cursor-crosshair" alt="Main Image">
+            </div>
+            <div class="grid grid-cols-4 gap-4">
+                <div class="glass-panel p-1 cursor-pointer hover:border-royal-gold transition"><img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=200" class="w-full h-20 object-cover"></div>
+                <div class="glass-panel p-1 cursor-pointer hover:border-royal-gold transition"><img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?q=80&w=200" class="w-full h-20 object-cover"></div>
+            </div>
+        </div>
+
+        <div class="text-white space-y-6">
+            <h1 class="text-4xl md:text-5xl font-english text-royal-gold">Royal Velvet Chair</h1>
+            <p class="text-2xl text-white font-light">$1,250</p>
+            
+            <div class="h-px w-full bg-gray-800"></div>
+            
+            <p class="text-gray-400 leading-relaxed font-arabic">
+                استمتع بقمة الرفاهية مع هذا الكرسي المصمم خصيصاً ليناسب الذوق الرفيع. يتميز بقماش مخملي مستورد وهيكل من خشب الزان الصلب المطلي بالذهب عيار 24.
+            </p>
+
+            <div class="grid grid-cols-2 gap-4 py-4">
+                <div class="glass-panel p-3 text-center">
+                    <span class="block text-gray-500 text-xs font-arabic">الخامة</span>
+                    <span class="block text-white font-bold font-arabic">مخمل إيطالي</span>
+                </div>
+                <div class="glass-panel p-3 text-center">
+                    <span class="block text-gray-500 text-xs font-arabic">الضمان</span>
+                    <span class="block text-white font-bold font-arabic">5 سنوات</span>
+                </div>
+            </div>
+
+            <div class="flex gap-4 pt-4">
+                <form action="{% url 'add_to_cart' product.pk %}" method="POST" class="flex gap-4 pt-4">
+                {% csrf_token %} <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" class="w-20 bg-transparent border border-gray-600 text-center text-white focus:border-royal-gold outline-none py-3">
+                
+                <button type="submit" class="flex-1 bg-royal-gold text-black font-bold uppercase tracking-wider hover:bg-white transition duration-300 font-arabic">
+                    إضافة للسلة
+                </button>
+            </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="flex min-h-screen pt-24 bg-royal-dark">
+    {% include 'dashboard/sidebar.html' %}
+
+    <div class="flex-1 p-4 md:p-8">
+        <div class="max-w-4xl mx-auto">
+            
+            <div class="flex items-center gap-4 mb-8">
+                <a href="{% url 'dashboard_products' %}" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 text-royal-gold hover:bg-royal-gold hover:text-black transition">
+                    <span class="text-xl">→</span>
+                </a>
+                <h2 class="text-3xl font-arabic font-bold text-white">{{ title }}</h2>
+            </div>
+
+            <div class="glass-panel p-8 rounded-3xl border border-white/10 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-24 -left-24 w-64 h-64 bg-royal-gold/5 rounded-full blur-[100px]"></div>
+
+                <form method="POST" enctype="multipart/form-data" class="relative z-10 space-y-6 font-arabic">
+                    {% csrf_token %}
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <div class="space-y-2">
+                            <label class="text-gray-400 text-sm mr-2">اسم المنتج</label>
+                            {{ form.name }}
+                            {% if form.name.errors %}<p class="text-red-500 text-xs">{{ form.name.errors.0 }}</p>{% endif %}
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-gray-400 text-sm mr-2">القسم</label>
+                            {{ form.category }}
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-gray-400 text-sm mr-2">السعر الحالي ($)</label>
+                            {{ form.price }}
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-gray-400 text-sm mr-2">السعر القديم (للخصم)</label>
+                            {{ form.old_price }}
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-gray-400 text-sm mr-2">الكمية المتوفرة</label>
+                            {{ form.stock }}
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-gray-400 text-sm mr-2">تاغ المنتج (جديد/خصم)</label>
+                            {{ form.label }}
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-gray-400 text-sm mr-2">وصف المنتج بالتفصيل</label>
+                        {{ form.description }}
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-gray-400 text-sm mr-2">صورة المنتج الرئيسية</label>
+                        <div class="p-4 border-2 border-dashed border-gray-700 rounded-2xl bg-white/5 hover:border-royal-gold transition group">
+                            {{ form.image }}
+                            <p class="text-center text-gray-500 text-xs mt-2 group-hover:text-royal-gold transition">يفضل اختيار صور عالية الجودة بخلفية شفافة</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 p-4 bg-white/5 rounded-2xl border border-white/5">
+                        {{ form.is_featured }}
+                        <label class="text-white text-sm">عرض هذا المنتج في الصفحة الرئيسية (Featured)</label>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row gap-4 pt-6">
+                        <button type="submit" class="flex-1 py-4 bg-royal-gold text-black font-bold rounded-2xl hover:bg-white hover:scale-[1.02] transition-all duration-300 shadow-lg shadow-royal-gold/20">
+                            حفظ ونشر المنتج
+                        </button>
+                        <a href="{% url 'dashboard_products' %}" class="px-8 py-4 bg-white/5 text-white text-center rounded-2xl border border-white/10 hover:bg-red-500/20 hover:border-red-500 transition duration-300">
+                            إلغاء
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

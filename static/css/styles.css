@@ -1,0 +1,251 @@
+/* static/css/style.css
+
+/* 1. استيراد الخطوط الفخمة */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Tajawal:wght@300;500;800&display=swap');
+
+/* 2. المتغيرات العامة */
+:root {
+    --royal-dark: #050505;
+    --royal-gray: #1a1a1a;
+    --royal-gold: #D4AF37;
+    --royal-gold-light: #F3E5AB;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* 3. تنسيقات الجسم الأساسية */
+body {
+    background-color: var(--royal-dark);
+    color: #fff;
+    overflow-x: hidden; /* لمنع ظهور شريط تمرير سفلي */
+    font-family: 'Tajawal', sans-serif;
+}
+
+/* 4. كلاسات الخطوط المساعدة */
+.font-english { font-family: 'Cinzel', serif; }
+.font-arabic { font-family: 'Tajawal', sans-serif; }
+
+/* 5. شريط التمرير (Scrollbar) المخصص */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: var(--royal-gold); border-radius: 4px; }
+
+/* 6. تأثير الزجاج (Glassmorphism) - مهم للفخامة */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px); /* لدعم Safari */
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* 7. تحسينات الصور */
+.product-img-container {
+    overflow: hidden;
+    position: relative;
+    border-radius: 4px;
+}
+
+.product-img-container img {
+    transition: transform 0.7s ease;
+}
+
+.product-img-container:hover img {
+    transform: scale(1.1);
+}
+
+/* 8. زر الفخامة */
+.btn-royal {
+    background-color: var(--royal-gold);
+    color: #000;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+.btn-royal:hover {
+    background-color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+}
+/* ==============================================
+   ستايل الحقول والنصوص (Input Fields Styling)
+   ============================================== */
+
+/* 1. الشكل العام للحقول (لون الكتابة أبيض والخلفية غامقة) */
+input, textarea, select {
+    background-color: #1a1a1a !important; /* خلفية رمادية غامقة جداً */
+    color: #ffffff !important;       /* النص أبيض ناصع */
+    border: 1px solid #333 !important; /* حدود الحقل رصاصي غامق */
+    padding: 12px 15px !important;   /* مساحة داخلية للكتابة */
+    border-radius: 8px !important;   /* حواف ناعمة */
+    font-family: 'Tajawal', sans-serif; /* نفس خط الموقع */
+    outline: none !important;
+}
+
+/* 2. عند الضغط على الحقل للكتابة (Focus) */
+input:focus, textarea:focus, select:focus {
+    border-color: #D4AF37 !important; /* الحدود تصبح ذهبية */
+    background-color: #000000 !important; /* الخلفية تصبح سوداء تماماً للتركيز */
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3); /* توهج ذهبي خفيف */
+}
+
+/* 3. تنسيق النص التوضيحي الباهت (Placeholder) */
+::placeholder {
+    color: #888888 !important; /* رمادي متوسط */
+    opacity: 1;
+}
+
+/* 4. حل مشكلة الملء التلقائي (Autofill) 
+   (المتصفحات عادة تجعل الخلفية بيضاء أو صفراء عند اقتراح الاسم، هذا الكود يجبرها تبقى غامقة) 
+*/
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px #1a1a1a inset !important; /* إجبار الخلفية تكون غامقة */
+    -webkit-text-fill-color: white !important; /* إجبار النص يكون أبيض */
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* 5. تحسين شكل القائمة المنسدلة (Select Options) */
+option {
+    background-color: #1a1a1a;
+    color: white;
+    padding: 10px;
+}
+/* ==============================================
+   تنسيقات الفورم (إضافة وتعديل المنتجات)
+   ============================================== */
+
+/* 1. حاوية الفورم المركزية */
+.form-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 800px;
+    margin: 20px auto;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* 2. تنسيق مجموعات الإدخال */
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 8px;
+    margin-right: 5px;
+}
+
+/* 3. ستايل الحقول (Input & Select & Textarea) */
+.form-card input, 
+.form-card select, 
+.form-card textarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #fff;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* تأثير عند الكتابة داخل الحقل */
+.form-card input:focus, 
+.form-card select:focus, 
+.form-card textarea:focus {
+    border-color: #38bdf8; /* لون شعارك */
+    background: rgba(56, 189, 248, 0.05);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+/* 4. أزرار العمليات (Buttons) */
+
+/* زر الحفظ (Save) */
+.btn-save {
+    background: #38bdf8;
+    color: #020617;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    font-size: 16px;
+}
+
+.btn-save:hover {
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
+}
+
+/* زر الإلغاء (Cancel) */
+.btn-cancel {
+    background: transparent;
+    color: #94a3b8;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 14px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.btn-cancel:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+}
+
+/* 5. زر "إضافة منتج" الرئيسي في القائمة */
+.btn-add {
+    background: rgba(56, 189, 248, 0.1);
+    color: #38bdf8;
+    border: 1px solid #38bdf8;
+    padding: 10px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.btn-add:hover {
+    background: #38bdf8;
+    color: #020617;
+}
+
+/* 6. تحسين حقل رفع الصور */
+input[type="file"] {
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.02);
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+    background: #1e293b;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    margin-left: 15px;
+    cursor: pointer;
+}
+
+/* 7. أنيميشن ظهور الفورم */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form-card {
+    animation: slideUp 0.5s ease-out;
+} 

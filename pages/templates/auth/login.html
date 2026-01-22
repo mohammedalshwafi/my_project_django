@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <div class="absolute w-[500px] h-[500px] bg-royal-gold/10 rounded-full blur-[100px] -top-20 -left-20 pointer-events-none"></div>
+
+    <div class="w-full max-w-md p-8 glass-panel rounded-lg z-10 relative">
+        <h2 class="text-3xl font-english text-center text-royal-gold mb-8">Member Login</h2>
+        
+        <form method="POST" class="space-y-6">
+            {% csrf_token %}
+            
+            {% if form.errors %}
+                <div class="bg-red-500/20 border border-red-500 text-red-100 p-3 rounded text-sm text-center">
+                    اسم المستخدم أو كلمة المرور غير صحيحة
+                </div>
+            {% endif %}
+
+            <div>
+                <label class="block text-gray-400 text-sm mb-2 font-arabic">اسم المستخدم</label>
+                <input type="text" name="username" 
+                       class="w-full bg-[#1a1a1a] border border-gray-600 text-white p-3 rounded focus:outline-none focus:border-royal-gold focus:ring-1 focus:ring-royal-gold transition placeholder-gray-500" 
+                       placeholder="أدخل اسم المستخدم" required>
+            </div>
+
+            <div>
+                <label class="block text-gray-400 text-sm mb-2 font-arabic">كلمة المرور</label>
+                <input type="password" name="password" 
+                       class="w-full bg-[#1a1a1a] border border-gray-600 text-white p-3 rounded focus:outline-none focus:border-royal-gold focus:ring-1 focus:ring-royal-gold transition placeholder-gray-500" 
+                       placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="w-full py-3 bg-royal-gold text-black font-bold hover:bg-white transition duration-300 font-arabic rounded">
+                تسجيل الدخول
+            </button>
+            
+            <div class="text-center mt-4">
+                <a href="{% url 'register' %}" class="text-sm text-gray-400 hover:text-royal-gold transition font-arabic">
+                    ليس لديك حساب؟ تسجيل جديد
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

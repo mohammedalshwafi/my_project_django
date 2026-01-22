@@ -1,0 +1,237 @@
+:root {
+  --bg-main: #0b1220;
+  --bg-soft: #111827;
+  --bg-glass: rgba(255, 255, 255, 0.06);
+
+  --accent: #38bdf8;
+  --accent-2: #22c55e;
+  --danger: #ef4444;
+
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+
+  --radius: 14px;
+  --shadow-soft: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #020617, #0b1220);
+  color: var(--text-main);
+}
+
+/* ---------- layout ---------- */
+.container {
+  width: 92%;
+  max-width: 1300px;
+  margin: auto;
+}
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(2, 6, 23, 0.75);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+
+.site-header a {
+  color: var(--text-main);
+  text-decoration: none;
+  margin-left: 18px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.site-header a:hover {
+  opacity: 1;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  background: linear-gradient(135deg, var(--accent), #0ea5e9);
+  color: #020617;
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- cards ---------- */
+.card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+  margin-top: 120px;
+  padding: 40px 0;
+  text-align: center;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+/* ==============================================
+   تنسيقات الفورم (إضافة وتعديل المنتجات)
+   ============================================== */
+
+/* 1. حاوية الفورم المركزية */
+.form-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 800px;
+    margin: 20px auto;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* 2. تنسيق مجموعات الإدخال */
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 8px;
+    margin-right: 5px;
+}
+
+/* 3. ستايل الحقول (Input & Select & Textarea) */
+.form-card input, 
+.form-card select, 
+.form-card textarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #fff;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* تأثير عند الكتابة داخل الحقل */
+.form-card input:focus, 
+.form-card select:focus, 
+.form-card textarea:focus {
+    border-color: #38bdf8; /* لون شعارك */
+    background: rgba(56, 189, 248, 0.05);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+/* 4. أزرار العمليات (Buttons) */
+
+/* زر الحفظ (Save) */
+.btn-save {
+    background: #38bdf8;
+    color: #020617;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    font-size: 16px;
+}
+
+.btn-save:hover {
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
+}
+
+/* زر الإلغاء (Cancel) */
+.btn-cancel {
+    background: transparent;
+    color: #94a3b8;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 14px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.btn-cancel:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+}
+
+/* 5. زر "إضافة منتج" الرئيسي في القائمة */
+.btn-add {
+    background: rgba(56, 189, 248, 0.1);
+    color: #38bdf8;
+    border: 1px solid #38bdf8;
+    padding: 10px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.btn-add:hover {
+    background: #38bdf8;
+    color: #020617;
+}
+
+/* 6. تحسين حقل رفع الصور */
+input[type="file"] {
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.02);
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+    background: #1e293b;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    margin-left: 15px;
+    cursor: pointer;
+}
+
+/* 7. أنيميشن ظهور الفورم */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form-card {
+    animation: slideUp 0.5s ease-out;
+}

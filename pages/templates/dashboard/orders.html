@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex min-h-screen pt-24 bg-royal-dark">
+    {% include 'dashboard/sidebar.html' %}
+    <div class="flex-1 p-6">
+        <h2 class="text-3xl font-arabic font-bold text-white mb-8">سجل الطلبات الحقيقي</h2>
+        <div class="glass-panel rounded-lg overflow-hidden">
+            <table class="w-full text-right text-white font-arabic">
+                <thead class="bg-white/5 border-b border-gray-700">
+                    <tr>
+                        <th class="p-4">رقم الطلب</th>
+                        <th class="p-4">العميل</th>
+                        <th class="p-4">التاريخ</th>
+                        <th class="p-4">الإجمالي</th>
+                        <th class="p-4">الحالة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr class="border-b border-gray-800">
+                        <td class="p-4 font-english">#{{ order.id }}</td>
+                        <td class="p-4">{{ order.user.username }}</td>
+                        <td class="p-4">{{ order.ordered_date|date:"Y-m-d" }}</td>
+                        <td class="p-4 text-royal-gold">${{ order.get_cart_total }}</td>
+                        <td class="p-4">
+                            {% if order.complete %}
+                            <span class="text-green-500">مكتمل</span>
+                            {% else %}
+                            <span class="text-yellow-500">قيد الانتظار</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

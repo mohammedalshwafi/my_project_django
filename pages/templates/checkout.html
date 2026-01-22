@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="pt-32 pb-20 px-6 container mx-auto min-h-screen">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        
+        <div>
+            <h2 class="text-2xl font-english text-white mb-6 border-b border-gray-700 pb-2">تفاصيل الشحن</h2>
+            
+            <form method="POST" class="space-y-4 font-arabic">
+                {% csrf_token %} <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-400 text-sm mb-1">الاسم الأول</label>
+                        <input type="text" name="first_name" class="w-full bg-[#1a1a1a] border border-gray-600 text-white p-3 rounded focus:outline-none focus:border-royal-gold transition" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 text-sm mb-1">الاسم الأخير</label>
+                        <input type="text" name="last_name" class="w-full bg-[#1a1a1a] border border-gray-600 text-white p-3 rounded focus:outline-none focus:border-royal-gold transition" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gray-400 text-sm mb-1">العنوان</label>
+                    <input type="text" name="address" class="w-full bg-[#1a1a1a] border border-gray-600 text-white p-3 rounded focus:outline-none focus:border-royal-gold transition" required>
+                </div>
+
+                <div>
+                    <label class="block text-gray-400 text-sm mb-1">المدينة</label>
+                    <input type="text" name="city" class="w-full bg-[#1a1a1a] border border-gray-600 text-white p-3 rounded focus:outline-none focus:border-royal-gold transition" required>
+                </div>
+
+                <div>
+                    <label class="block text-gray-400 text-sm mb-1">رقم الهاتف</label>
+                    <input type="text" name="phone" class="w-full bg-[#1a1a1a] border border-gray-600 text-white p-3 rounded focus:outline-none focus:border-royal-gold transition" required>
+                </div>
+                
+                <h2 class="text-2xl font-english text-white mt-10 mb-6 border-b border-gray-700 pb-2">طريقة الدفع</h2>
+                <div class="p-4 rounded flex items-center gap-4 mb-4 border border-royal-gold/50 bg-[#1a1a1a]">
+                    <div class="w-4 h-4 bg-royal-gold rounded-full shadow-[0_0_10px_#D4AF37]"></div>
+                    <span class="text-white font-bold">الدفع عند الاستلام (Cash on Delivery)</span>
+                </div>
+                
+                <button type="submit" class="w-full py-4 bg-green-600 text-white font-bold hover:bg-green-500 transition duration-300 mt-6 rounded shadow-lg shadow-green-900/20">
+                    تأكيد الطلب الآن ($ {{ order.get_cart_total }})
+                </button>
+            </form>
+        </div>
+
+        <div class="glass-panel p-8 rounded-lg h-fit sticky top-28">
+            <h3 class="font-english text-xl mb-6 text-royal-gold">ملخص الطلب</h3>
+            
+            <div class="space-y-4 max-h-96 overflow-y-auto custom-scrollbar">
+                {% for item in items %}
+                <div class="flex items-center gap-4 mb-4 border-b border-gray-700 pb-4">
+                    <div class="w-16 h-16 bg-gray-800 rounded overflow-hidden">
+                        {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}" class="w-full h-full object-cover">
+                        {% endif %}
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-bold text-white text-sm">{{ item.product.name }}</p>
+                        <p class="text-xs text-gray-400">الكمية: {{ item.quantity }}</p>
+                    </div>
+                    <p class="text-royal-gold font-bold">${{ item.get_total }}</p>
+                </div>
+                {% empty %}
+                <p class="text-gray-500 text-center">لا توجد منتجات</p>
+                {% endfor %}
+            </div>
+            
+            <div class="pt-4 border-t border-gray-600 mt-4 text-right">
+                <p class="text-gray-400 text-sm">الإجمالي النهائي</p>
+                <p class="text-3xl font-bold text-white font-english">${{ order.get_cart_total }}</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

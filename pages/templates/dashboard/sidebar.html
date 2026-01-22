@@ -1,0 +1,31 @@
+<aside class="w-64 glass-panel m-4 rounded-2xl hidden md:flex flex-col p-6 h-[85vh] sticky top-28">
+    <div class="text-center mb-10">
+        <div class="w-20 h-20 bg-gray-800 rounded-full mx-auto mb-3 border-2 border-royal-gold overflow-hidden">
+            <img src="https://i.pravatar.cc/150?img=33" alt="Admin" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-bold text-lg text-white font-arabic">المدير العام</h3>
+        <p class="text-xs text-gray-400 font-english">Admin Access</p>
+    </div>
+    
+    <nav class="space-y-4 flex-1 font-arabic">
+        <a href="{% url 'dashboard' %}" class="flex items-center p-3 rounded-lg transition {% if request.resolver_match.url_name == 'dashboard' %}bg-royal-gold text-black font-bold{% else %}text-gray-400 hover:bg-white/5 hover:text-white{% endif %}">
+            <span>📊</span> <span class="mr-3">نظرة عامة</span>
+        </a>
+        
+        <a href="{% url 'dashboard_products' %}" class="flex items-center p-3 rounded-lg transition {% if request.resolver_match.url_name == 'dashboard_products' %}bg-royal-gold text-black font-bold{% else %}text-gray-400 hover:bg-white/5 hover:text-white{% endif %}">
+            <span>📦</span> <span class="mr-3">المنتجات</span>
+        </a>
+        
+        <a href="{% url 'dashboard_orders' %}" class="flex items-center p-3 rounded-lg transition {% if request.resolver_match.url_name == 'dashboard_orders' %}bg-royal-gold text-black font-bold{% else %}text-gray-400 hover:bg-white/5 hover:text-white{% endif %}">
+            <span>🛒</span> <span class="mr-3">الطلبات</span>
+        </a>
+        
+        <a href="{% url 'dashboard_users' %}" class="flex items-center p-3 rounded-lg transition {% if request.resolver_match.url_name == 'dashboard_users' %}bg-royal-gold text-black font-bold{% else %}text-gray-400 hover:bg-white/5 hover:text-white{% endif %}">
+            <span>👥</span> <span class="mr-3">المستخدمين</span>
+        </a>
+    </nav>
+    
+    <a href="/" class="w-full py-2 border border-red-500 text-red-500 rounded-lg hover:bg-red-500 hover:text-white transition text-sm text-center font-arabic">
+        تسجيل خروج
+    </a>
+</aside>

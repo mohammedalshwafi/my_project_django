@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="pt-32 pb-20 px-6 container mx-auto min-h-screen">
+    <h1 class="text-4xl font-english text-royal-gold mb-10 text-center">Your Selection</h1>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-2">
+            <div class="glass-panel rounded-lg overflow-hidden">
+                <table class="w-full text-left font-arabic">
+                    <thead class="bg-white/5 text-gray-300 border-b border-gray-700">
+                        <tr>
+                            <th class="p-4">المنتج</th>
+                            <th class="p-4">السعر</th>
+                            <th class="p-4">الكمية</th>
+                            <th class="p-4 text-right">المجموع</th>
+                        </tr>
+                    </thead>
+                  <tbody class="divide-y divide-gray-800">
+                    {% for item in items %}
+                    <tr class="hover:bg-white/5 transition">
+                        <td class="p-4 flex items-center gap-4">
+                            {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" class="w-16 h-16 object-cover rounded">
+                            {% endif %}
+                            <span class="font-bold">{{ item.product.name }}</span>
+                        </td>
+                        <td class="p-4 text-gray-400">${{ item.product.price }}</td>
+                        <td class="p-4">
+                            <div class="flex items-center border border-gray-600 rounded w-max px-3 py-1 text-white">
+                                {{ item.quantity }}
+                            </div>
+                        </td>
+                        <td class="p-4 text-right text-royal-gold font-bold">${{ item.get_total }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="p-8 text-center text-gray-500">سلة المشتريات فارغة.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="glass-panel p-6 rounded-lg h-fit">
+            <h3 class="text-xl font-bold font-arabic mb-6 border-b border-gray-700 pb-4">ملخص الطلب</h3>
+            <div class="flex justify-between mb-4 font-arabic text-gray-400">
+                <span>المجموع الفرعي</span>
+                <span>$1,250</span>
+            </div>
+           <div class="flex justify-between mb-8 font-arabic text-white text-xl font-bold">
+            <span>الإجمالي</span>
+            <span class="text-royal-gold">${{ order.get_cart_total }}</span>
+        </div>
+            <a href="{% url 'checkout' %}" class="block w-full py-3 bg-royal-gold text-center text-black font-bold hover:bg-white transition duration-300 font-arabic">
+           إتمام الشراء
+          </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

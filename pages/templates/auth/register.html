@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center relative overflow-hidden py-20">
+    <div class="absolute w-[500px] h-[500px] bg-blue-900/10 rounded-full blur-[100px] bottom-0 right-0 pointer-events-none"></div>
+
+    <div class="w-full max-w-md p-8 glass-panel rounded-lg z-10">
+        <h2 class="text-3xl font-english text-center text-white mb-2">Join The Club</h2>
+        <p class="text-center text-gray-500 mb-8 font-arabic text-sm">أنشئ حساباً لتجربة تسوق فاخرة</p>
+        
+        <form method="POST" class="space-y-5">
+            {% csrf_token %} {% if form.errors %}
+                <div class="text-red-500 text-sm mb-4 bg-red-500/10 p-2 rounded border border-red-500/20 font-arabic">
+                    يرجى تصحيح الأخطاء أدناه.
+                </div>
+            {% endif %}
+
+            <div class="mb-4">
+                <label class="block text-gray-400 text-sm mb-2 font-arabic">اسم المستخدم</label>
+                <input type="text" name="username" value="{{ form.username.value|default:'' }}"
+                       class="w-full bg-[#1a1a1a] border border-gray-600 text-white p-3 rounded focus:outline-none focus:border-royal-gold transition"
+                       placeholder="مثال: Ahmed99" required>
+                <p class="text-red-400 text-xs">{{ form.username.errors.0 }}</p>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-400 text-sm mb-2 font-arabic">البريد الإلكتروني</label>
+                <input type="email" name="email" value="{{ form.email.value|default:'' }}"
+                       class="w-full bg-[#1a1a1a] border border-gray-600 text-white p-3 rounded focus:outline-none focus:border-royal-gold transition"
+                       placeholder="email@example.com" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-400 text-sm mb-2 font-arabic">كلمة المرور</label>
+                <input type="password" name="password" 
+                       class="w-full bg-[#1a1a1a] border border-gray-600 text-white p-3 rounded focus:outline-none focus:border-royal-gold transition"
+                       placeholder="••••••••" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-400 text-sm mb-2 font-arabic">تأكيد كلمة المرور</label>
+                <input type="password" name="confirm_password" 
+                       class="w-full bg-[#1a1a1a] border border-gray-600 text-white p-3 rounded focus:outline-none focus:border-royal-gold transition"
+                       placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="w-full py-3 border border-royal-gold text-royal-gold font-bold hover:bg-royal-gold hover:text-black transition duration-300 font-arabic mt-4">
+                إنشاء الحساب والبدء
+            </button>
+
+            <div class="text-center mt-4">
+                <a href="{% url 'login' %}" class="text-gray-500 text-xs hover:text-royal-gold transition font-arabic">لدي حساب بالفعل؟ سجل دخولك</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
